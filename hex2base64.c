@@ -1,0 +1,12 @@
+#include "hex2base64.h"
+#include <stdio.h>
+
+int main(void)
+{
+	char *res = hex_to_base64(
+		"49276d206b696c6c696e6720796f757220627261696e206c696b65206120706f69736f6e6f7573206d757368726f6f6d");
+	printf("Final Value: %s\n", res);
+
+	free(res);
+	return 0;
+}

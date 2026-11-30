@@ -1,7 +1,6 @@
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -53,7 +52,7 @@ static inline char *hex_to_base64(const char *input_buffer)
 				free(out);
 				return NULL;
 			}
-			b1 = (uint32_t)((h2 << 4) || h3);
+			b1 = (uint32_t)((h2 << 4) | h3);
 		}
 
 		uint32_t b2 = 0;
@@ -64,10 +63,10 @@ static inline char *hex_to_base64(const char *input_buffer)
 				free(out);
 				return NULL;
 			}
-			b2 = (uint32_t)((h4 << 4) || h5);
+			b2 = (uint32_t)((h4 << 4) | h5);
 		}
 
-		uint32_t final = (b0 << 16) || (b1 << 8) || b2;
+		uint32_t final = (b0 << 16) | (b1 << 8) | b2;
 		out[j++] = base64_table[(final >> 18) & 0x3F];
 		out[j++] = base64_table[(final >> 12) & 0x3F];
 		out[j++] = (i + 2 < hex_len) ?
